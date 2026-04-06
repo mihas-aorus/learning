@@ -2,6 +2,7 @@ from fastapi import FastAPI
 import uvicorn
 from models.show import Show
 from models.addition import Addition
+from models.multiply import Multiply
 
 app = FastAPI()
 
@@ -23,6 +24,12 @@ def item_show(item: Show):
 def addition(item: Addition):
     return {
         "message": f"Addition: {item.a} + {item.b} = {item.a + item.b}"
+    }
+
+@app.post("/multiply")
+def multiply(item: Multiply):
+    return {
+        "message": f"Multiply: {item.a} x {item.b} = {item.a * item.b}"
     }
 
 if __name__== "__main__":
